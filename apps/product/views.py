@@ -34,11 +34,12 @@ class StatistiquesPageView(TemplateView):
             datetime.date(2026, 8, 1),
             datetime.date(2026, 9, 1),
             datetime.date(2026, 10, 1),
+            datetime.date(2026, 11, 1),
         ]
         all_months_codes = [month_date.strftime("%m/%Y") for month_date in all_dates]
         context_data.update(
             {
-                "date_updated": datetime.date(2026, 11, 2),
+                "date_updated": datetime.date(2026, 12, 1),
                 "stats": {
                     "Le produit Aides Agri est-il utilisable ?": [
                         {
@@ -51,7 +52,20 @@ class StatistiquesPageView(TemplateView):
                             "data": {
                                 "x": [all_months_codes],
                                 "y": [
-                                    [62, 88, 99, 110, 135, 195, 290, 333, 344, 395, 410]
+                                    [
+                                        62,
+                                        88,
+                                        99,
+                                        110,
+                                        135,
+                                        195,
+                                        290,
+                                        333,
+                                        344,
+                                        395,
+                                        410,
+                                        404,
+                                    ]
                                 ],
                                 "name": ["Nombre", "Mois"],
                             },
@@ -65,7 +79,7 @@ class StatistiquesPageView(TemplateView):
                             "latest_month": all_dates[-1],
                             "data": {
                                 "x": [all_months_codes],
-                                "y": [[49, 45, 57, 62, 45, 41, 34, 35, 29, 30, 30]],
+                                "y": [[49, 45, 57, 62, 45, 41, 34, 35, 29, 30, 30, 29]],
                                 "name": ["Pourcentage", "Mois"],
                             },
                             "unit": "%",
@@ -94,6 +108,7 @@ class StatistiquesPageView(TemplateView):
                                         11_511,
                                         28_772,
                                         58_646,
+                                        30_427,
                                     ]
                                 ],
                                 "name": ["Nombre", "Mois"],
@@ -121,6 +136,7 @@ class StatistiquesPageView(TemplateView):
                                         154,
                                         131,
                                         120,
+                                        141,
                                     ]
                                 ],
                                 "name": ["Secondes", "Mois"],
@@ -150,6 +166,7 @@ class StatistiquesPageView(TemplateView):
                                         12_227,
                                         19_367,
                                         54_718,
+                                        27_433,
                                     ]
                                 ],
                                 "name": ["Nombre", "Mois"],
@@ -175,8 +192,9 @@ class StatistiquesPageView(TemplateView):
                                     1.85,
                                     1.58,
                                     1.85,
+                                    2.16,
                                 ],
-                                "y_line": [25, 12, 3, 0, 27, 25, 13, 25, 53, 163],
+                                "y_line": [25, 12, 3, 0, 27, 25, 13, 25, 53, 163, 63],
                                 "name_bar": "Note moyenne (sur 5)",
                                 "name_line": "Nombre de notes",
                             },
@@ -202,8 +220,9 @@ class StatistiquesPageView(TemplateView):
                                     2.20,
                                     2.95,
                                     1.95,
+                                    2.31,
                                 ],
-                                "y_line": [13, 13, 10, 2, 47, 54, 28, 54, 83, 219],
+                                "y_line": [13, 13, 10, 2, 47, 54, 28, 54, 83, 219, 82],
                                 "name_bar": "Note moyenne (sur 5)",
                                 "name_line": "Nombre de notes",
                             },
