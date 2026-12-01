@@ -38,7 +38,12 @@ def test_admin_index(admin_client, monkeypatch):
 
 
 @pytest.mark.django_db
-def test_default_admin_url_not_accessible(admin_client):
-    """Vérifie que l'URL par défaut 'admin/' n'est pas accessible"""
+def test_default_admin_url_not_accessible(admin_client, settings):
+    # GIVEN a secret path to Django admin
+    settings.ADMIN_URL_PATH = "notsosecret"
+
+    # WHEN getting to the default Django admin URL
     response = admin_client.get("/admin/")
+
+    # THEN it's a 404
     assert response.status_code == 404
