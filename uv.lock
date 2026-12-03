@@ -69,7 +69,7 @@ requires-dist = [
     { name = "django-two-factor-auth", extras = ["phonenumberslite"], specifier = "~=1.18" },
     { name = "gunicorn", specifier = "~=27.0" },
     { name = "markdown", specifier = "~=3.11" },
-    { name = "mjml-python", specifier = "~=1.4" },
+    { name = "mjml-python", specifier = "~=1.5" },
     { name = "psycopg", extras = ["binary"], specifier = "~=3.3" },
     { name = "qrcode", specifier = "~=7.4" },
     { name = "requests", specifier = "~=2.34" },
@@ -827,17 +827,17 @@ wheels = [
 
 [[package]]
 name = "mjml-python"
-version = "1.4.2"
+version = "1.5.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d9/50/20c4f6d8ce095317b3bad5e287ba2131e9e43fb8db1a2744b5a3bc5d1119/mjml_python-1.4.2.tar.gz", hash = "sha256:a3b10d0325653e85a7d2c4180ebc521141bedc0944c9a334d075151500b252b5", size = 17980, upload-time = "2026-09-01T10:44:58.602Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/80/7b/43cd8143a1e50f4ea0b287fd6bf97a3d5ee97db4387eba1880e3a64a7309/mjml_python-1.5.0.tar.gz", hash = "sha256:8180361306f79020da7c2977123d6c4825c3b9d66a554cb10e5259935f00d2b4", size = 33435, upload-time = "2026-11-25T00:35:23.137Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/61/15/e05e37b710b874b905afc0fa1f31e31c0262450a3f24620e93fa6d50a286/mjml_python-1.4.2-cp38-abi3-macosx_10_12_x86_64.whl", hash = "sha256:29342a947af5a578cf30ed1802726e5ed71e7226a13af6b16030164ad836fde5", size = 551379, upload-time = "2026-09-01T10:44:49.002Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/70/09a519382e58aae8894c0213210339d5d5649f52db84ba499c99fb90dab3/mjml_python-1.4.2-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:0a79b021110ea36b5f86a57c3f95a38f0b94f32b8c5fc421b672783c7fc8e06c", size = 548813, upload-time = "2026-09-01T10:44:50.598Z" },
-    { url = "https://files.pythonhosted.org/packages/87/33/7d2fd059e99e38f813ea3682c5aa379dfe3c6587659c103a81e195964351/mjml_python-1.4.2-cp38-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:0e91e925a2fc6324dc39fe7b500166d3480e70e00f13b2c3bb78b1953f887c45", size = 616839, upload-time = "2026-09-01T10:44:52.004Z" },
-    { url = "https://files.pythonhosted.org/packages/ec/41/336a9a2d112662b4ded8d135573feda15fa67e2307fc8e8591be7b0ee939/mjml_python-1.4.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:6d05b2b86679e6539b6eb63b027a56870af2e08b63c67bdddaaff2d532e6088d", size = 611726, upload-time = "2026-09-01T10:44:53.496Z" },
-    { url = "https://files.pythonhosted.org/packages/75/c4/d5e398455bc1295d35674c848391f0c461bb8dcb65d83b307f5d4bcd1afd/mjml_python-1.4.2-cp38-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:355bedef9e3d858425ca4664cd8f16849341db6abc15b351a846f12ec687db27", size = 793413, upload-time = "2026-09-01T10:44:54.812Z" },
-    { url = "https://files.pythonhosted.org/packages/38/91/b5e3606fbc61a0c05c3c9aa7ab3a7e2c8c2c79800c3179a154458cfd2611/mjml_python-1.4.2-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:e3cb288724e89125a9735e367345d01bdf4d1ac57e973650cb9c7929885fb7d3", size = 701351, upload-time = "2026-09-01T10:44:56.128Z" },
-    { url = "https://files.pythonhosted.org/packages/2a/c7/518db6d835daaeb85608714a35cb738dd1a4e871b2b6d840a0f6c6c9bf76/mjml_python-1.4.2-cp38-abi3-win_amd64.whl", hash = "sha256:e4df81e22e5c9d93a9b799fd7eb2a9f1eba5edbc02efb43804de5a2a50d683e0", size = 451002, upload-time = "2026-09-01T10:44:57.426Z" },
+    { url = "https://files.pythonhosted.org/packages/50/a7/a850fcdbae6d0d2ed098fc028f4d0bfa596937750b65fc31c4b9954b6755/mjml_python-1.5.0-cp38-abi3-macosx_10_12_x86_64.whl", hash = "sha256:6e55866456c50c3ea91680df76a8c9793afde57e728d2e4a2909c4d9c3818530", size = 1108020, upload-time = "2026-11-25T00:35:13.391Z" },
+    { url = "https://files.pythonhosted.org/packages/92/33/411d33f89ded2bf5efeeac2e33d56018965dd5c26b63599811035845240c/mjml_python-1.5.0-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:0bf3f9c43e20f34fba9cb13558e07862e81fa1979b0a6f1884f12f2eab7ab3d9", size = 1103812, upload-time = "2026-11-25T00:35:14.68Z" },
+    { url = "https://files.pythonhosted.org/packages/46/30/310deafbdf656da22de05fb18e463f5647e5194cd46b18d971966d1ee05d/mjml_python-1.5.0-cp38-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d870198ec766427c22bea480ecaf009947cec034ddd8f776f23c117a385e851a", size = 1259387, upload-time = "2026-11-25T00:35:15.943Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/ab/25053d670d4cd4fc373b1c6171b6767f5cae90ea7b93f37a33c6d8bac3a5/mjml_python-1.5.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9c9b41d0fbef9cfac39463fcfa8c8a20f8e4df62a083df52090e003ec034d522", size = 1207082, upload-time = "2026-11-25T00:35:17.367Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/57/02eeffacebed12f1d718cfb997d664a466fbb8e8c3078e8f7e24c98b4e00/mjml_python-1.5.0-cp38-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:a1e05fb521a3facf7e5a80f00054092c8306e5f575ec92c5a8ca325c61f3c0c8", size = 1437640, upload-time = "2026-11-25T00:35:19.082Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/a1/c7bd881f22cf79af7cff3c690cb4b1a805b1f1af1e18803dbb009de17765/mjml_python-1.5.0-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:ede73cef591dd545591d64c3f1ddece72d010615c2df5404cf623ab78e661d4c", size = 1332438, upload-time = "2026-11-25T00:35:20.551Z" },
+    { url = "https://files.pythonhosted.org/packages/da/d2/e047091e04ad34fb89dd09f4152376198f4fb0cc22a3d4a56bf990f238cc/mjml_python-1.5.0-cp38-abi3-win_amd64.whl", hash = "sha256:7fea4a549547e2b80361340f87031cceaaeb885fc5f3f2acc30f7af00feaa3d8", size = 996581, upload-time = "2026-11-25T00:35:21.86Z" },
 ]
 
 [[package]]
