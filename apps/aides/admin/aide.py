@@ -522,6 +522,7 @@ class AideAdmin(ExtraButtonsMixin, ConcurrentModelAdmin, VersionAdmin):
         label="Décliner",
         visible=lambda widget: widget.context["original"].is_to_be_derived,
         html_attrs={"class": "addlink"},
+        permission="aides.add_aide",
     )
     def derive(self, request, object_id):
         return redirect(f"../../add?parent={object_id}")
@@ -558,7 +559,9 @@ class AideAdmin(ExtraButtonsMixin, ConcurrentModelAdmin, VersionAdmin):
             reverse("admin:aides_aide_change", args=[parent.pk])
         )
 
-    @button(label="Dupliquer", html_attrs={"class": "addlink"})
+    @button(
+        label="Dupliquer", html_attrs={"class": "addlink"}, permission="aides.add_aide"
+    )
     def duplicate(self, request, object_id):
         aide = Aide.objects.get(pk=object_id)
         context = self.get_common_context(request)
@@ -618,7 +621,7 @@ class AideAdmin(ExtraButtonsMixin, ConcurrentModelAdmin, VersionAdmin):
             )
             return TemplateResponse(request, "admin/aides/aide/duplicate.html", context)
 
-    @button(label="Vue Kanban")
+    @button(label="Vue Kanban", permission="aides.view_aide")
     def dashboard(self, request):
         context = self.get_common_context(request)
         q_filter = Q()
@@ -645,7 +648,7 @@ class AideAdmin(ExtraButtonsMixin, ConcurrentModelAdmin, VersionAdmin):
                 context["aides_by_status"][status] = qs.filter(is_published=False)
         return TemplateResponse(request, "admin/aides/aide/dashboard.html", context)
 
-    @filtered_button(label="Exporter en CSV")
+    @filtered_button(label="Exporter en CSV", permission="aides.view_aide")
     def export_csv(self, request):
         from ..tasks import export_aides_to_csv_and_send_by_mail
 
