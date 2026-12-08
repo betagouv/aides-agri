@@ -64,6 +64,7 @@ class AnomalyAdmin(ExtraButtonsMixin, admin.ModelAdmin):
     @button(
         label="⤵️ Dépublier l’aide",
         visible=lambda widget: widget.context["original"].is_open,
+        permission="aides.change_aide",
     )
     def unpublish_aide(self, request: HttpRequest, pk: int):
         obj: Anomaly = self.get_object(request, pk)
@@ -96,6 +97,7 @@ class AnomalyAdmin(ExtraButtonsMixin, admin.ModelAdmin):
     @button(
         label="⤴️ Changer l’URL concernée dans l’aide",
         visible=lambda widget: widget.context["original"].is_open,
+        permission="aides.change_aide",
     )
     def change_url_in_aide(self, request: HttpRequest, pk: int):
         if request.method == "POST":
@@ -131,6 +133,7 @@ class AnomalyAdmin(ExtraButtonsMixin, admin.ModelAdmin):
     @button(
         label="❎ Marquer comme faux positif",
         visible=lambda widget: widget.context["original"].is_open,
+        permission="aides.change_aide",
     )
     def mark_known(self, request: HttpRequest, pk: int):
         obj: Anomaly = self.get_object(request, pk)
