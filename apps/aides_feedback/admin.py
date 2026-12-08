@@ -94,7 +94,9 @@ class FeedbackOnAidesAdmin(CsvExportMixin, FeedbackAdmin):
                     str(obj.aide) if obj.has_aide else "n/a",
                     obj.get_usefulness_display(),
                     obj.get_information_quality_display(),
-                    obj.comments,
+                    f"'{obj.comments}"
+                    if obj.comments.startswith("=")
+                    else obj.comments,
                 ]
             )
         return content

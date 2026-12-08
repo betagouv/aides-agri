@@ -9,3 +9,4 @@ class FeedbackOnAideFactory(factory.django.DjangoModelFactory):
 
     aide = None
     usefulness = models.FeedbackOnAides.Notes.PARFAIT
+    comments = ""

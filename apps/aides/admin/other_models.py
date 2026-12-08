@@ -40,7 +40,7 @@ class CsvExportMixin(ExtraButtonsMixin):
             "_get_csv_content() has to be implemented by WithCsvExportMixin subclasses"
         )
 
-    @button(label="Exporter tout en CSV")
+    @button(label="Exporter tout en CSV", permission="aides.view_aide")
     def export_to_csv(self, request):
         filename = f"{datetime.date.today().isoformat()}-aides-agri-{self.model._meta.model_name}"
         response = HttpResponse(
