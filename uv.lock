@@ -2,6 +2,10 @@ version = 1
 revision = 5
 requires-python = ">=3.14"
 
+[options]
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer-span = "P7D"
+
 [[package]]
 name = "aides-agri"
 version = "0.1.0"
@@ -530,14 +534,14 @@ wheels = [
 
 [[package]]
 name = "django-otp"
-version = "1.7.5"
+version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d0/e9/db4349d7a866e6d5153b31fa740b17f5893723715edf7d1673615d9f462c/django_otp-1.7.5.tar.gz", hash = "sha256:7f554d21dcd035550c3b8e3f154b1f422fee71fdc75c8a3bf96e42a2ea6dafcc", size = 79637, upload-time = "2026-10-16T14:48:48.98Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/1c/3bf39d225ce1e0545229e2e80b6ba0c54039850a5766a115033324f99c88/django_otp-1.8.0.tar.gz", hash = "sha256:2c607fc53b017a5879b2099dc5739f9d89cdd966c20ed474ffdaa82a409f3bba", size = 80112, upload-time = "2026-12-06T16:37:39.378Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/bc/bda771669006e7e112bed31a330636ff0b3c3407b053c10c492368c35f6f/django_otp-1.7.5-py3-none-any.whl", hash = "sha256:475d4111e07d61616996f098d08d29884da6397273a11f53c1b8e8c75d27e1dc", size = 73805, upload-time = "2026-10-16T14:48:47.793Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/d5/e38a7666a5b485d8c98e2eff8ce2cd9ea068ea8fbeeebb32244cb7d38428/django_otp-1.8.0-py3-none-any.whl", hash = "sha256:03ddda19c90f9e5d4abe11ae0bd58ef1671a05390d8607f92d0c1f3d45c6b723", size = 73829, upload-time = "2026-12-06T16:37:38.089Z" },
 ]
 
 [[package]]
