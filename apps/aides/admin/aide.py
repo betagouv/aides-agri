@@ -230,6 +230,8 @@ class AideAdmin(ExtraButtonsMixin, ConcurrentModelAdmin, VersionAdmin):
         "first_published_at",
         "last_published_at",
         "priority",
+        "is_url_descriptif_broken",
+        "is_url_demarche_broken",
     ]
     search_fields = ("nom", "promesse")
     fieldsets = [
@@ -294,8 +296,8 @@ class AideAdmin(ExtraButtonsMixin, ConcurrentModelAdmin, VersionAdmin):
                     ("eligibilite_effectif_min", "eligibilite_effectif_max"),
                     "recurrence_aide",
                     ("date_debut", "date_fin"),
-                    "url_descriptif",
-                    "url_demarche",
+                    ("url_descriptif", "is_url_descriptif_broken"),
+                    ("url_demarche", "is_url_demarche_broken"),
                     "contact",
                 ],
             },

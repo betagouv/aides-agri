@@ -306,6 +306,12 @@ class Aide(models.Model):
     url_demarche = models.URLField(
         blank=True, max_length=2000, verbose_name="Lien vers la démarche"
     )
+    is_url_descriptif_broken = models.BooleanField(
+        default=False, verbose_name="Lien vers le descriptif cassé"
+    )
+    is_url_demarche_broken = models.BooleanField(
+        default=False, verbose_name="Lien vers la démarche cassé"
+    )
     importance = models.PositiveSmallIntegerField(
         choices=Importance,
         default=Importance.BASE,
