@@ -3,6 +3,7 @@ from django.urls import path
 
 from .views import (
     AboutView,
+    SitemapView,
     HomeView,
     ResultsView,
     CreateAlerteView,
@@ -13,6 +14,7 @@ from .views import (
 app_name = "agri"
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    path("pages/plan-du-site", SitemapView.as_view(), name="sitemap"),
     path("pages/a-propos", AboutView.as_view(), name="about"),
     path("aides", ResultsView.as_view(), name="results"),
     path(

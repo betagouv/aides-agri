@@ -377,6 +377,26 @@ def test_about(client, quote, quote_2, quote_3):
 
 
 @pytest.mark.django_db
+def test_sitemap(client, zone_geographique_departement_13):
+    # GIVEN 1 departement
+    assert ZoneGeographique.objects.departements().count() == 1
+
+    # WHEN requesting sitemap page
+    url = reverse("agri:sitemap")
+    response = client.get(url)
+
+    # THEN:
+    # it's a 200, and there is a link to Results page for this departement
+    assert response.status_code == 200
+    assert (
+        reverse(
+            "agri:results", query={"departement": zone_geographique_departement_13.code}
+        )
+        in response.text
+    )
+
+
+@pytest.mark.django_db
 def test_create_alerte_view(
     client, filiere_ok_1, sujet_published, zone_geographique_departement_13
 ):

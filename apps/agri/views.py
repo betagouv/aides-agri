@@ -252,6 +252,23 @@ class AboutView(TemplateView):
         return context_data
 
 
+class SitemapView(TemplateView):
+    template_name = "agri/sitemap.html"
+    extra_context = {"breadcrumb_data": {"current": "Plan du site"}}
+
+    def get_context_data(self, **kwargs):
+        context_data = super().get_context_data(**kwargs)
+        context_data.update(
+            {
+                "results_for_departements": {
+                    dept: reverse("agri:results", query={"departement": dept.code})
+                    for dept in ZoneGeographique.objects.departements()
+                }
+            }
+        )
+        return context_data
+
+
 class ResultsMixin:
     ORDER_BY = {
         "cloture": ("date_fin", "-organisme__is_masa", "organisme__nom"),
