@@ -65,10 +65,8 @@ export class DsfrForm extends Controller {
       messagesDiv.classList.add("fr-messages-group")
       messagesDiv.setAttribute("aria-live", "polite")
       groupElement.appendChild(messagesDiv)
-      groupElement.setAttribute(
-        "aria-labelledby",
-        groupElement.getAttribute("aria-labelledby") + " " + idMessages
-      )
+      const labelledby = groupElement.getAttribute("aria-labelledby") ? groupElement.getAttribute("aria-labelledby") + " " : ""
+      groupElement.setAttribute("aria-labelledby", labelledby + idMessages)
     }
 
     // validate every relevant field before form is submitted

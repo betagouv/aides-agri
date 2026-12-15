@@ -1,0 +1,22 @@
+{% extends "ui/base.html" %}
+
+{% block title %}Plan du site{% endblock %}
+
+{% block content %}
+  <h1>Plan du site</h1>
+  <nav aria-label="Plan du site">
+    <ul>
+      <li><a href="/" class="fr-link">Accueil</a></li>
+      <li><a href="{% url 'agri:results' %}" class="fr-link">Catalogue d’aides complet</a></li>
+      <li>
+        Catalogues d’aides par département :
+        <ul>
+          {% for departement, result_page in results_for_departements.items %}
+            <li><a href="{{ result_page }}" class="fr-link">Aides {{ departement.full_name_with_prefixe_localisation }} ({{ departement.code }})</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      <li><a href="{% url 'agri:about' %}" class="fr-link">À propos d’Aides Agri</a></li>
+    </ul>
+  </nav>
+{% endblock content %}

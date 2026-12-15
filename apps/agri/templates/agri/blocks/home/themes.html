@@ -39,7 +39,7 @@
             <div class="fr-checkbox-group fr-checkbox-group--sm fr-mb-1w">
               <input type="checkbox" id="checkbox-sujets-{{ sujet.pk }}" name="sujets" value="{{ sujet.pk }}">
               <label for="checkbox-sujets-{{ sujet.pk }}" class="fr-label">
-                {% dsfr_tag label=sujet.nom_court extra_classes="fr-tag--icon-left fr-icon-"|add:sujet.icon_name %}
+                <span class="fr-tag fr-tag--icon-left fr-icon-{{ sujet.icon_name }}">{{ sujet.nom_court }}</span>
               </label>
             </div>
             <p class="fr-text--md fr-mb-3v">{{ sujet.nom }}</p>
@@ -59,7 +59,7 @@
             <div class="fr-checkbox-group fr-checkbox-group--sm fr-mb-1w">
               <input type="checkbox" id="checkbox-themes-{{ theme.pk }}" name="themes" value="{{ theme.pk }}">
               <label for="checkbox-themes-{{ theme.pk }}" class="fr-label">
-                {% dsfr_tag label=theme.nom_court extra_classes="fr-tag--icon-left fr-icon-"|add:theme.icon_name %}
+                <span class="fr-tag fr-tag--icon-left fr-icon-{{ theme.icon_name }}">{{ theme.nom_court }}</span>
               </label>
             </div>
             <p class="fr-text--md fr-mb-3v">{{ theme.nom }}</p>

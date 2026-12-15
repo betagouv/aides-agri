@@ -183,7 +183,7 @@ class AboutView(TemplateView):
     def get_context_data(self, **kwargs):
         context_data = super().get_context_data(**kwargs)
         r_video_caption = requests.get(
-            "https://tube.numerique.gouv.fr/lazy-static/video-captions/738c2795-bea9-4cab-8145-e42e752d4f8e-fr.vtt",
+            "https://oos.cloudgouv-eu-west-1.outscale.com/peertube-medias-prd/captions/738c2795-bea9-4cab-8145-e42e752d4f8e-fr.vtt",
             timeout=5,
         )
         video_caption = ""
@@ -249,6 +249,23 @@ class AboutView(TemplateView):
             context_data["sidemenu_data"]["items"].insert(
                 2, {"label": "Ils parlent de nous", "link": "#ils-parlent-de-nous"}
             )
+        return context_data
+
+
+class SitemapView(TemplateView):
+    template_name = "agri/sitemap.html"
+    extra_context = {"breadcrumb_data": {"current": "Plan du site"}}
+
+    def get_context_data(self, **kwargs):
+        context_data = super().get_context_data(**kwargs)
+        context_data.update(
+            {
+                "results_for_departements": {
+                    dept: reverse("agri:results", query={"departement": dept.code})
+                    for dept in ZoneGeographique.objects.departements()
+                }
+            }
+        )
         return context_data
 
 
