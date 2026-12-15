@@ -279,6 +279,17 @@ class Aide(models.Model):
     last_published_at = models.DateTimeField(
         null=True, editable=False, verbose_name="Date de dernière mise à jour publiée"
     )
+    was_once_published = models.GeneratedField(
+        expression=models.Case(
+            models.When(
+                is_published=False, first_published_at__isnull=False, then=True
+            ),
+            default=False,
+            output_field=models.BooleanField(),
+        ),
+        output_field=models.BooleanField(),
+        db_persist=True,
+    )
     slug = models.SlugField(max_length=2000, verbose_name="Slug")
     nom = models.CharField(verbose_name="Nom")
     promesse = models.CharField(blank=True, verbose_name="Promesse")
