@@ -116,6 +116,7 @@ class AideFactory(factory.django.DjangoModelFactory):
     organisme_instructeur = None
     status = models.Aide.Status.TODO
     is_published = False
+    first_published_at = None
     date_target_publication = None
     url_descriptif = ""
     couverture_geographique = models.Aide.CouvertureGeographique.NATIONAL

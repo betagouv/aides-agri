@@ -2,6 +2,7 @@ from urllib.parse import urlparse
 
 from django.db.models import Q, Count
 from django.http.response import HttpResponsePermanentRedirect, Http404
+from django.utils.translation import gettext as _
 from django.urls import resolve
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic import DetailView
@@ -12,21 +13,57 @@ from .models import Aide, ZoneGeographique, Type, Filiere, Beneficiaires, Sujet
 
 
 class AideDetailView(DetailView):
+    is_not_published_anymore = False
+    status_code = 200
+
     def get_queryset(self):
         if self.request.user and self.request.user.has_perm("aides.view_aide"):
             return Aide.objects.all()
         else:
             return Aide.objects.published_validated()
 
+    def get_object(self, queryset=None):
+        qs = queryset or self.get_queryset()
+        return qs.get(pk=self.kwargs.get("pk"))
+
+    def get_template_names(self):
+        if self.is_not_published_anymore:
+            return ["aides/aide_detail_not_published_anymore.html"]
+        else:
+            return super().get_template_names()
+
     def get(self, *args, **kwargs):
-        self.object = self.get_object()
+        try:
+            self.object = self.get_object()
+        except Aide.DoesNotExist:
+            try:
+                self.object = Aide.objects.were_once_published().get(
+                    pk=self.kwargs.get("pk")
+                )
+                self.is_not_published_anymore = True
+                self.status_code = 410
+            except Aide.DoesNotExist:
+                raise Http404(
+                    _("No %(verbose_name)s found matching the query")
+                    % {"verbose_name": Aide._meta.verbose_name}
+                )
         if self.object.slug != self.kwargs["slug"]:
             return HttpResponsePermanentRedirect(self.object.get_absolute_url())
         context = self.get_context_data(object=self.object)
-        return self.render_to_response(context)
+        return self.render_to_response(context, status=self.status_code)
 
     def get_context_data(self, **kwargs):
         context_data = super().get_context_data(**kwargs)
+
+        if self.is_not_published_anymore:
+            context_data.update(
+                {
+                    "breadcrumb_data": {
+                        "current": self.object.nom,
+                    }
+                }
+            )
+            return context_data
 
         breadcrumb_links = []
         if "breadcrumb_entry_point_url" in self.request.GET:

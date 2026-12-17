@@ -57,6 +57,9 @@ class AideQuerySet(models.QuerySet):
     def published_validated(self):
         return self.published().validated()
 
+    def were_once_published(self):
+        return self.filter(was_once_published=True)
+
     def having_children(self):
         return self.exclude(children=None).distinct()
 

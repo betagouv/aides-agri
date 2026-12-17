@@ -38,6 +38,24 @@ def test_aide_detail_published(client, aide_published):
 
 
 @pytest.mark.django_db
+def test_aide_detail_was_once_published(client, aide_was_once_published):
+    # GIVEN a non-published Aide that was once published
+    aide = aide_was_once_published
+    assert not aide.is_published
+    assert aide.was_once_published
+
+    # WHEN calling its public URL
+    res = client.get(reverse("aides:aide", args=[aide.pk, aide.slug]))
+
+    # THEN get a 410 displaying a nice message instead of the Aides content or a useless default 404
+    assert res.status_code == 410
+    assert (
+        '<h2 class="fr-alert__title">Ce contenu n’existe plus</h2>'
+        in res.content.decode("utf-8")
+    )
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize(
     "organisme_with_departement__parent", [LazyFixture("organisme")]
 )
