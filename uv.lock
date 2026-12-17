@@ -51,7 +51,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "brevo-python", specifier = "~=5.1" },
-    { name = "datagouv-client", specifier = "~=0.5" },
+    { name = "datagouv-client", specifier = "~=0.6" },
     { name = "dj-importmap", specifier = "~=1.0" },
     { name = "django", specifier = "~=5.2" },
     { name = "django-admin-extra-buttons", specifier = "~=2.2" },
@@ -328,14 +328,14 @@ wheels = [
 
 [[package]]
 name = "datagouv-client"
-version = "0.5.1"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "niquests" },
     { name = "tenacity" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/13/bb/c2d99a1f3ea06e586c992028b639bae59ecba203d20cb295a8eb6c1be75c/datagouv_client-0.5.1-py3-none-any.whl", hash = "sha256:c13765bba551b86f5c1ce2388b3c39d0a123cd57beda643fe730c69e38d46083", size = 20396, upload-time = "2026-10-05T09:42:53.034Z" },
+    { url = "https://files.pythonhosted.org/packages/06/ac/f41e23ad0a392caa178cc47d20406ba965ef6b30132d0742caaddef8adc9/datagouv_client-0.6.0-py3-none-any.whl", hash = "sha256:26f2c21a1419ca7472295ef029cf1936e272c40757de714b146751f479d8a235", size = 23511, upload-time = "2026-12-10T13:32:58.264Z" },
 ]
 
 [[package]]
