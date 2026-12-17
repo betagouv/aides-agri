@@ -1,0 +1,22 @@
+{% extends "ui/base.html" %}
+{% load dsfr_tags %}
+
+{% block title %}{{ object.nom }}{% endblock %}
+
+{% block content %}
+  <h1 class="fr-h2">{{ object.nom }}</h1>
+  <div role="alert" class="fr-alert fr-alert--warning">
+    <h2 class="fr-alert__title">Ce contenu n’existe plus</h2>
+    <div>
+      Découvrez des dispositifs similaires sur notre catalogue d’aides pour les thématiques qui pourraient vous intéresser :
+      <ul>
+      {% for sujet in object.sujets.published_with_urgent_themes %}
+        <li><a href="{% url 'agri:results' %}{% querystring sujets=sujet.pk %}" class="fr-link">Aides pour {{ sujet.nom_court|lower }}</a></li>
+      {% endfor %}
+      {% for theme in object.themes.published_non_urgence %}
+        <li><a href="{% url 'agri:results' %}{% querystring themes=theme.pk %}" class="fr-link">Aides pour {{ theme.nom_court|lower }}</a></li>
+      {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock content %}

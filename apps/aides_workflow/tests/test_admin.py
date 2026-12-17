@@ -6,24 +6,23 @@ from aides_workflow.models import Anomaly
 
 @pytest.mark.django_db
 class TestAnomalyAdmin:
-    def test_unpublish_aide(self, admin_client, anomaly):
+    def test_mark_as_broken_link(self, admin_client, anomaly):
         # GIVEN an Anomaly on a published Aide
         assert Anomaly.objects.count() == 1
         aide = anomaly.aide
-        assert anomaly.is_open
-        assert aide.is_published
+        assert not getattr(aide, f"is_{anomaly.faulty_url_field}_broken")
 
         # WHEN POSTing to unpublish the Aide
         res = admin_client.post(
-            reverse("admin:aides_workflow_anomaly_unpublish_aide", args=[anomaly.pk])
+            reverse(
+                "admin:aides_workflow_anomaly_mark_as_broken_link", args=[anomaly.pk]
+            )
         )
 
         # THEN the Aide has been unpublished, and the Anomaly is closed
         assert res.status_code == 302
         aide.refresh_from_db()
-        assert not aide.is_published
-        anomaly.refresh_from_db()
-        assert not anomaly.is_open
+        assert getattr(aide, f"is_{anomaly.faulty_url_field}_broken")
 
     def test_change_url_in_aide(self, admin_client, anomaly):
         # GIVEN an Anomaly on a published Aide

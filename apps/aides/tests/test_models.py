@@ -257,6 +257,19 @@ class TestAide:
         # THEN its parent can be published
         assert not aide_published_minimal.parent.can_be_published()
 
+    def test_aide_was_once_published(self, aide_published):
+        # GIVEN a published Aide with
+        assert aide_published.is_published
+        assert not aide_published.was_once_published
+
+        # WHEN unpublishing it
+        aide_published.is_published = False
+        aide_published.save()
+
+        # THEN was_once_published is now True
+        aide_published.refresh_from_db()
+        assert aide_published.was_once_published
+
 
 @pytest.mark.django_db
 class TestSpecificiteLocale:

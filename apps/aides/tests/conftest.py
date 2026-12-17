@@ -49,6 +49,14 @@ register(
 )
 register(
     factories.AideFactory,
+    "aide_was_once_published",
+    organisme=LazyFixture("organisme"),
+    status=Aide.Status.ARCHIVED,
+    is_published=False,
+    first_published_at="2026-01-01T00:00Z",
+)
+register(
+    factories.AideFactory,
     "aide_published_minimal",
     organisme=LazyFixture("organisme"),
     status=Aide.Status.CHOSEN,

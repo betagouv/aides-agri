@@ -52,6 +52,12 @@ document.onreadystatechange = evt => {
 
       <img src="{{ illustration_url }}" alt="" class="organisme-logo">
 
+      {% if object.is_closed %}
+        {% dsfr_notice type="warning" title="Vous consultez un dispositif clôturé." description="Il n’est actuellement pas possible de déposer un dossier pour cette aide." %}
+      {% elif object.is_url_description_broken or object.is_url_demarche_broken %}
+        {% dsfr_notice type="warning" title="Cette fiche n’est peut-être pas à jour." description="Nous avons désactivé certains liens et nous vous invitons à contacter l’organisme porteur pour en savoir plus." %}
+      {% endif %}
+
       <div class="fr-grid-row fr-mt-2w">
         <div class="fr-col fr-tags-group fr-tags-group--with-badges">
           {% for type_aide in object.types.all %}
@@ -123,7 +129,7 @@ document.onreadystatechange = evt => {
             {% if object.url_demarche %}
               <button type="button"
                       class="fr-btn fr-btn--sm fr-btn--primary fr-mx-1w fr-my-2w fr-btn--icon-right fr-icon-external-link-line"
-                      href="" {# hack to get DSFR link underline #}
+                      {% if object.is_url_demarche_broken or object.is_closed %}disabled{% endif %}
                       data-external-link-href="{{ object.url_demarche }}"
                       data-external-link-tracking-page="Aide"
                       data-external-link-tracking-event="Lien démarche"
@@ -213,7 +219,7 @@ document.onreadystatechange = evt => {
                     <div class="fr-col fr-col-8 fr-col-md-3">
                       <button type="button"
                               class="fr-btn fr-btn--secondary fr-btn--sm fr-btn--icon-right fr-icon-external-link-line"
-                              href="" {# hack to get DSFR link underline #}
+                              {% if object.is_url_descriptif_broken %}disabled{% endif %}
                               data-external-link-href="{{ object.url_descriptif }}"
                               data-external-link-tracking-page="Aide"
                               data-external-link-tracking-event="Lien descriptif"

@@ -57,6 +57,9 @@ class AideQuerySet(models.QuerySet):
     def published_validated(self):
         return self.published().validated()
 
+    def were_once_published(self):
+        return self.filter(was_once_published=True)
+
     def having_children(self):
         return self.exclude(children=None).distinct()
 
@@ -279,6 +282,17 @@ class Aide(models.Model):
     last_published_at = models.DateTimeField(
         null=True, editable=False, verbose_name="Date de dernière mise à jour publiée"
     )
+    was_once_published = models.GeneratedField(
+        expression=models.Case(
+            models.When(
+                is_published=False, first_published_at__isnull=False, then=True
+            ),
+            default=False,
+            output_field=models.BooleanField(),
+        ),
+        output_field=models.BooleanField(),
+        db_persist=True,
+    )
     slug = models.SlugField(max_length=2000, verbose_name="Slug")
     nom = models.CharField(verbose_name="Nom")
     promesse = models.CharField(blank=True, verbose_name="Promesse")
@@ -294,6 +308,12 @@ class Aide(models.Model):
     )
     url_demarche = models.URLField(
         blank=True, max_length=2000, verbose_name="Lien vers la démarche"
+    )
+    is_url_descriptif_broken = models.BooleanField(
+        default=False, verbose_name="Lien vers le descriptif cassé"
+    )
+    is_url_demarche_broken = models.BooleanField(
+        default=False, verbose_name="Lien vers la démarche cassé"
     )
     importance = models.PositiveSmallIntegerField(
         choices=Importance,

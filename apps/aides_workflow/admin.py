@@ -11,7 +11,6 @@ from django.urls import reverse
 from django.utils.safestring import SafeString
 from django.utils.timezone import localtime
 
-from aides.models import Aide
 
 from .models import Anomaly
 
@@ -62,24 +61,23 @@ class AnomalyAdmin(ExtraButtonsMixin, admin.ModelAdmin):
                 return "Le site a répondu, mais la page n’a pas pu être vérifiée pour une raison inconnue."
 
     @button(
-        label="⤵️ Dépublier l’aide",
+        label="⚠️ Marquer le lien comme cassé dans l’aide",
         visible=lambda widget: widget.context["original"].is_open,
         permission="aides.change_aide",
     )
-    def unpublish_aide(self, request: HttpRequest, pk: int):
+    def mark_as_broken_link(self, request: HttpRequest, pk: int):
         obj: Anomaly = self.get_object(request, pk)
         aide = obj.aide
 
         def _action(request: HttpRequest) -> None:
             with transaction.atomic():
                 with reversion.create_revision():
-                    aide.is_published = False
-                    aide.status = Aide.Status.ARCHIVED
-                    aide.internal_comments += f"\n\n{localtime().strftime('%d/%m/%Y %Hh%M')} : dépublication pour cause d’anomalie"
+                    setattr(aide, f"is_{obj.faulty_url_field}_broken", True)
+                    aide.internal_comments += f"\n\n{localtime().strftime('%d/%m/%Y %Hh%M')} : marquage de {obj.faulty_url_field} comme lien cassé."
                     aide.save()
                     reversion.set_user(request.user)
                     reversion.set_comment(
-                        "Dépublication, archivage, et ajout d’une précision dans les commentaires internes."
+                        f"Changement de {obj.faulty_url_field}, ajout d’une précision dans les commentaires internes."
                     )
                 obj.status = Anomaly.Status.RESOLVED
                 obj.save()
@@ -89,9 +87,9 @@ class AnomalyAdmin(ExtraButtonsMixin, admin.ModelAdmin):
             request,
             _action,
             template="admin/aides_workflow/confirm.html",
-            title="Dépublication d’une aide pour cause d’anomalie sur ses liens",
-            message=f"Dépublier l’aide « {aide} » ?",
-            success_message="Aide dépubliée et anomalie marquée comme résolue.",
+            title="Confirmer le lien cassé sur l’aide",
+            message=f"Marquer le lien {obj.faulty_url_field} comme cassé dans l’aide « {aide} » ?",
+            success_message="Lien cassé signalé et anomalie marquée comme résolue.",
         )
 
     @button(
