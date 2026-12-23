@@ -15,7 +15,7 @@
     "htmx.org": "^2"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.16",
+    "@lhci/cli": "^0.17",
     "@testing-library/cypress": "^10",
     "esbuild": "^0.28"
   }
